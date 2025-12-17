@@ -16,6 +16,28 @@ deposit2 = int(deposit)
 game = input("choose the game that you want to play between choosing three and coinflip")
 
 #spining function
+def coinFlip():
+    oponent = random.randrange(1,3)
+    oponent1 = ""
+    choice = input("choose what you will be betting on etiher heads or tails")
+    dep = int(input("write how much you will be betting"))
+    global fullDep
+    fullDep = deposit
+
+    if oponent == 1:
+        oponent1 = "heads"
+    else:
+        oponent1 = "tails"
+
+    if choice == "heads" and oponent1 == "heads":
+        print("you won")
+        fullDep += dep
+        print(fullDep)
+    else:
+        print("you lost")
+        fullDep -= dep
+        print(fullDep)
+
 if game == "choose a three":
     choose = int(input("choose the number that you will be beating on between 1 2 and 3"))
     amount = int(input("write how much you will bet"))
@@ -37,12 +59,12 @@ if game == "choose a three":
             print(lost)
             deposit -= amount
             print(deposit)
+elif game == "coinflip":
+    coinFlip()
 else:
     print("you choose the wrong number next time choose betwenn 1 2 and 3")
 
 
-
-print("your current deposit is ",deposit)
 
 cont = input("would you like to continue write yes or no")
 
@@ -55,11 +77,10 @@ if cont == "yes" or cont == "Yes":
             print("you won")
             deposit += amount1
             print(deposit)
-            break
         else:
             print("you lost")
             deposit -= amount1
+            print(deposit)
             break
 else:
     print("you decided not to continue")
-print("here is your final balance",deposit)
